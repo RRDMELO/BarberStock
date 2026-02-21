@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BarberStock - Caixa</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"
+          ><strong>BarberStock</strong></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html"
+                ><i class="bi bi-speedometer2"></i> Dashboard</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="produtos.html"
+                ><i class="bi bi-box-seam"></i> Produtos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="clientes.html"
+                ><i class="bi bi-people"></i> Clientes</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="agenda.html"
+                ><i class="bi bi-calendar-check"></i> Agenda</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="caixa.html"
+                ><i class="bi bi-cash-register"></i> Caixa</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="relatorios.html"
+                ><i class="bi bi-graph-up"></i> Relatórios</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex align-items-center">
+            <span class="text-white me-3" id="userName"></span>
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">
+              <i class="bi bi-box-arrow-right"></i> Sair
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+      <!-- CAIXA FECHADO -->
+      <div id="caixaFechado">
+        <div class="row justify-content-center">
+          <div class="col-md-5">
+            <div class="card text-center shadow">
+              <div class="card-body p-5">
+                <i
+                  class="bi bi-cash-register"
+                  style="font-size: 4rem; color: #6c757d"
+                ></i>
+                <h3 class="mt-3">Caixa Fechado</h3>
+                <p class="text-muted">
+                  Abra o caixa para começar a registrar vendas.
+                </p>
+                <button
+                  class="btn btn-success btn-lg mt-2"
+                  onclick="mostrarModalAbrirCaixa()"
+                >
+                  <i class="bi bi-unlock"></i> Abrir Caixa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAIXA ABERTO -->
+      <div id="caixaAberto" style="display: none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2>
+              <i class="bi bi-cash-register text-success"></i> Caixa Aberto
+            </h2>
+            <small class="text-muted"
+              >Aberto em: <span id="dataAbertura"></span> | Saldo inicial:
+              <span id="saldoInicial"></span
+            ></small>
+          </div>
+          <div>
+            <button class="btn btn-primary me-2" onclick="mostrarModalVenda()">
+              <i class="bi bi-cart-plus"></i> Nova Venda
+            </button>
+            <button class="btn btn-danger" onclick="mostrarModalFecharCaixa()">
+              <i class="bi bi-lock"></i> Fechar Caixa
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumo -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="card bg-success text-white text-center p-3">
+              <div class="fs-5 fw-bold" id="totalVendasHoje">R$ 0,00</div>
+              <div class="small">Total em Vendas</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card bg-primary text-white text-center p-3">
+              <div class="fs-5 fw-bold" id="qtdVendas">0</div>
+              <div class="small">Vendas Realizadas</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card bg-info text-white text-center p-3">
+              <div class="fs-5 fw-bold" id="saldoAtual">R$ 0,00</div>
+              <div class="small">Saldo em Caixa</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card bg-warning text-white text-center p-3">
+              <div class="fs-5 fw-bold" id="ticketMedio">R$ 0,00</div>
+              <div class="small">Ticket Médio</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de vendas -->
+        <div class="card">
+          <div class="card-header"><strong>Vendas do Caixa</strong></div>
+          <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th>Horário</th>
+                  <th>Cliente</th>
+                  <th>Itens</th>
+                  <th>Pagamento</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="vendasTable">
+                <tr>
+                  <td colspan="6" class="text-center text-muted p-4">
+                    Nenhuma venda registrada
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Abrir Caixa -->
+    <div class="modal fade" id="abrirCaixaModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-unlock"></i> Abrir Caixa
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form id="abrirCaixaForm">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label"
+                  >Saldo Inicial (troco em espécie)</label
+                >
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="saldoInicialInput"
+                    step="0.01"
+                    min="0"
+                    value="0"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Observações</label>
+                <textarea
+                  class="form-control"
+                  id="obsAbrirCaixa"
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-unlock"></i> Abrir Caixa
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Nova Venda -->
+    <div class="modal fade" id="vendaModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="bi bi-cart-plus"></i> Nova Venda
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Cliente (opcional)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nomeClienteVenda"
+                  placeholder="Nome do cliente"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Forma de Pagamento</label>
+                <select class="form-select" id="formaPagamento">
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Cartão Débito">Cartão Débito</option>
+                  <option value="Cartão Crédito">Cartão Crédito</option>
+                  <option value="Pix">Pix</option>
+                </select>
+              </div>
+            </div>
+
+            <hr />
+            <h6>Produtos</h6>
+            <div class="row g-2 mb-3">
+              <div class="col-md-7">
+                <select class="form-select" id="produtoSelect">
+                  <option value="">Selecione um produto...</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <input
+                  type="number"
+                  class="form-control"
+                  id="qtdProduto"
+                  value="1"
+                  min="1"
+                  placeholder="Qtd"
+                />
+              </div>
+              <div class="col-md-3">
+                <button
+                  type="button"
+                  class="btn btn-outline-primary w-100"
+                  onclick="adicionarItem()"
+                >
+                  <i class="bi bi-plus-circle"></i> Adicionar
+                </button>
+              </div>
+            </div>
+
+            <table class="table table-sm table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Produto</th>
+                  <th>Qtd</th>
+                  <th>Preço Un.</th>
+                  <th>Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="itensVendaTable">
+                <tr id="itensVazios">
+                  <td colspan="5" class="text-center text-muted">
+                    Nenhum item adicionado
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="table-success fw-bold">
+                  <td colspan="3" class="text-end">Total:</td>
+                  <td id="totalVenda">R$ 0,00</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="mb-2">
+              <label class="form-label">Observações</label>
+              <textarea class="form-control" id="obsVenda" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              onclick="finalizarVenda()"
+            >
+              <i class="bi bi-check-circle"></i> Finalizar Venda
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Fechar Caixa -->
+    <div class="modal fade" id="fecharCaixaModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title"><i class="bi bi-lock"></i> Fechar Caixa</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body" id="resumoFechamento"></div>
+          <div class="modal-footer">
+            <div class="mb-2 w-100">
+              <label class="form-label">Observações do fechamento</label>
+              <textarea
+                class="form-control"
+                id="obsFecharCaixa"
+                rows="2"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="confirmarFecharCaixa()"
+            >
+              <i class="bi bi-lock"></i> Confirmar Fechamento
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/caixa.js"></script>
+  </body>
+</html>

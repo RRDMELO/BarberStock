@@ -1,0 +1,176 @@
+# ──────────────────────────────────────────────
+# .NET / ASP.NET Core
+# ──────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.DotSettings.user
+.vs/
+
+# VS Code — ignorar configs pessoais, manter settings do projeto
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Build outputs
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.ilk
+*.map
+*.exp
+*.lib
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Publish output
+publish/
+**/publish/
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# ──────────────────────────────────────────────
+# ASP.NET Core — configurações sensíveis
+# AVISO: appsettings.json contém credenciais de BD e JWT.
+# Projeto pessoal local — rastreado intencionalmente.
+# Ao publicar publicamente, mova credenciais para .env ou secrets.
+# ──────────────────────────────────────────────
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.Local.json
+**/secrets.json
+UserSecrets/
+.env
+.env.*
+!.env.example
+
+# ──────────────────────────────────────────────
+# Entity Framework Migrations (manter geradas)
+# Apenas ignorar snapshots de design-time temp
+# ──────────────────────────────────────────────
+# Backend/Migrations/  ← NÃO ignorar (versionar)
+
+# ──────────────────────────────────────────────
+# Docker
+# ──────────────────────────────────────────────
+.docker/
+docker-compose.override.yml
+
+# ──────────────────────────────────────────────
+# Banco de dados local
+# ──────────────────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.ndf
+
+# ──────────────────────────────────────────────
+# Logs
+# ──────────────────────────────────────────────
+*.log
+logs/
+*.log.*
+backend-error.log
+nohup.out
+
+# ──────────────────────────────────────────────
+# IDEs e editores
+# ──────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+*.orig
+.fleet/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# ──────────────────────────────────────────────
+# Sistema operacional
+# ──────────────────────────────────────────────
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.stackdump
+[Dd]esktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# ──────────────────────────────────────────────
+# Node / Frontend tooling (se vier a usar)
+# ──────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.parcel-cache/
+.nuxt/
+.next/
+out/
+
+# ──────────────────────────────────────────────
+# Arquivos temporários e gerados em runtime
+# ──────────────────────────────────────────────
+# PDFs gerados pelo relatório (download automático no browser)
+relatorio-*.pdf
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Backups automáticos de editores
+*.bak
+*.backup
+*_backup.*
+
+# ──────────────────────────────────────────────
+# Certificados e chaves
+# ──────────────────────────────────────────────
+*.pfx
+*.p12
+*.cer
+*.key
+*.pem

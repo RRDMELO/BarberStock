@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BarberStock - Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <strong>BarberStock</strong>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">
+                <i class="bi bi-speedometer2"></i> Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="produtos.html">
+                <i class="bi bi-box-seam"></i> Produtos
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="clientes.html">
+                <i class="bi bi-people"></i> Clientes
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="agenda.html">
+                <i class="bi bi-calendar-check"></i> Agenda
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="caixa.html">
+                <i class="bi bi-cash-register"></i> Caixa
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="relatorios.html">
+                <i class="bi bi-graph-up"></i> Relatórios
+              </a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center">
+            <span class="text-white me-3" id="userName"></span>
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">
+              <i class="bi bi-box-arrow-right"></i> Sair
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+      <h2 class="mb-4">Dashboard</h2>
+
+      <!-- Cards de Resumo -->
+      <div class="row mb-4 g-3">
+        <div class="col-6 col-md-2">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="text-muted mb-1" style="font-size: 0.75rem">
+                    Agend. Hoje
+                  </h6>
+                  <h3 id="agendamentosHoje" class="mb-0">-</h3>
+                </div>
+                <div class="stat-icon bg-primary">
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="text-muted mb-1" style="font-size: 0.75rem">
+                    Agend. Mês
+                  </h6>
+                  <h3 id="agendamentosMes" class="mb-0">-</h3>
+                </div>
+                <div class="stat-icon bg-success">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="text-muted mb-1" style="font-size: 0.75rem">
+                    Fat. Hoje
+                  </h6>
+                  <h3 id="faturamentoHoje" class="mb-0">-</h3>
+                </div>
+                <div class="stat-icon bg-info">
+                  <i class="bi bi-currency-dollar"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="text-muted mb-1" style="font-size: 0.75rem">
+                    Fat. Mensal
+                  </h6>
+                  <h3 id="faturamentoMes" class="mb-0">-</h3>
+                </div>
+                <div class="stat-icon bg-warning">
+                  <i class="bi bi-cash-coin"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="text-muted mb-1" style="font-size: 0.75rem">
+                    Estoque Baixo
+                  </h6>
+                  <h3 id="produtosBaixoEstoque" class="mb-0">-</h3>
+                </div>
+                <div class="stat-icon bg-danger">
+                  <i class="bi bi-exclamation-triangle"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="row mb-4 g-3">
+        <!-- Pizza: Faturamento -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h6 class="mb-0">
+                <i class="bi bi-pie-chart-fill me-2 text-warning"></i
+                >Faturamento — Distribuição
+              </h6>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center">
+              <div style="position: relative; width: 100%; max-width: 240px">
+                <canvas id="chartFaturamento"></canvas>
+              </div>
+              <div id="legendaFaturamento" class="mt-3 w-100 small"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pizza: Agendamentos -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h6 class="mb-0">
+                <i class="bi bi-pie-chart-fill me-2 text-primary"></i
+                >Agendamentos — Status do Mês
+              </h6>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center">
+              <div style="position: relative; width: 100%; max-width: 240px">
+                <canvas id="chartAgendamentos"></canvas>
+              </div>
+              <div id="legendaAgendamentos" class="mt-3 w-100 small"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estoque -->
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h6 class="mb-0">
+                <i class="bi bi-box-seam me-2 text-success"></i>Estoque
+              </h6>
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-center text-center"
+            >
+              <p class="text-muted mb-1 small">Total em estoque</p>
+              <div
+                class="display-4 fw-bold text-success mb-2"
+                id="totalEstoque"
+              >
+                -
+              </div>
+              <p class="text-muted mb-1 small">unidades</p>
+              <hr class="w-100" />
+              <p class="text-muted mb-2 small">
+                Produtos com estoque baixo (≤10)
+              </p>
+              <span
+                class="badge bg-danger fs-5 px-3 py-2"
+                id="totalBaixoEstoque"
+                >-</span
+              >
+              <div class="mt-3">
+                <a href="produtos.html" class="btn btn-outline-success btn-sm">
+                  <i class="bi bi-box-seam me-1"></i> Ver Produtos
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pendentes Hoje / Semana -->
+      <div class="row mb-4 g-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div
+              class="card-header d-flex justify-content-between align-items-center"
+            >
+              <h6 class="mb-0">
+                <i class="bi bi-clock-history me-2 text-warning"></i>Pendentes
+                Hoje
+              </h6>
+              <span class="badge bg-warning text-dark" id="badgePendentesHoje"
+                >0</span
+              >
+            </div>
+            <div
+              class="card-body p-0"
+              style="max-height: 280px; overflow-y: auto"
+            >
+              <div id="pendentesHojeList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div
+              class="card-header d-flex justify-content-between align-items-center"
+            >
+              <h6 class="mb-0">
+                <i class="bi bi-calendar-week me-2 text-primary"></i>Pendentes
+                da Semana
+              </h6>
+              <span class="badge bg-primary" id="badgePendentesSemana">0</span>
+            </div>
+            <div
+              class="card-body p-0"
+              style="max-height: 280px; overflow-y: auto"
+            >
+              <div id="pendentesSemanaList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produtos em Baixo Estoque -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h6 class="mb-0">
+                <i class="bi bi-exclamation-triangle me-2 text-danger"></i
+                >Produtos em Baixo Estoque
+              </h6>
+            </div>
+            <div class="card-body p-0">
+              <div id="produtosBaixaList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
